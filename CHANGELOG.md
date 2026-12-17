@@ -4,6 +4,21 @@ Todas as mudanças relevantes deste repositório são registradas aqui.
 
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.4.0] - 2026-12-17
+
+### Adicionado
+- **SYNAPSE** (`projetos/synapse/`): runtime de agentes de IA *local-first* e zero dependências em Node.js 22 + SQLite WAL (24 arquivos de runtime, ~256 KB), com:
+  - Kernel multi-agente **ReAct + Swarm** (`Nova`, `Cipher`, `Atlas`, `Mnemos`) com traces e orçamento de janela de contexto transmitidos ao vivo via SSE (`GET /api/v1/events`).
+  - **Memória cognitiva híbrida** (Okapi BM25 + vetores 256-dim *signed feature hashing* + RRF `k=40` + decaimento de Ebbinghaus) + **Knowledge Graph** com extração automática de triplas, travessia BFS e consolidação/deduplicação.
+  - **Firewall de guardrails** contra prompt injection (6 regras incl. Unicode bidi) e detector/redator de segredos e PII (AWS, GitHub, PEM, JWT, CPF, e-mail e entropia de Shannon `>= 4.25`).
+  - **12 ferramentas em sandbox** (parser matemático sem `eval`, SQL `SELECT` somente leitura restrito a `ds_*`, filesystem virtual no SQLite, auditor JWT `alg:none`, forense de logs, estatística/outliers, SHA-256, preview Aegis Core) expostas também via **MCP JSON-RPC 2.0** (`POST /mcp` e `bin/synapse-mcp.mjs`).
+  - **Console Web de 7 módulos** (Mission Console + Reasoning Trace Inspector, Memory & Knowledge Graph SVG interativo, Agentes, Tools & MCP Studio, Guardrails Red-Team Scanner, Traces & Eval Harness de 9 casos, Workspace & LLM Providers com cofre `AES-256-GCM`), tema escuro/claro e zero `innerHTML`.
+  - CLI (`bin/synapse.mjs`), SDK JS/TS (`sdk/synapse-client.mjs` + `.d.ts`), capa `assets/social-preview.png` (`1280×640`), README bilíngue (EN/PT-BR), `SECURITY.md`, `docs/ARCHITECTURE.md`, `Dockerfile`, `docker-compose.yml`, `.devcontainer`, `scripts/bench.mjs`, `scripts/publicar-repo.sh` e testes (`tests/*.test.mjs`).
+- Workflow CI `.github/workflows/synapse-ci.yml` e `.github/workflows/ci.yml` standalone.
+
+### Alterado
+- `README.md` e `index.html` (Kasula Hub) atualizados com destaque para o **Synapse**, mantendo **Aegis Core** e **Eclipse Zero** intactos.
+
 ## [0.3.1] - 2026-12-17
 
 ### Adicionado

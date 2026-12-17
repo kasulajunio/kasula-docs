@@ -23,6 +23,7 @@ Em dezembro de 2026 o repositório foi totalmente limpo — os antigos arquivos 
 | --- | --- |
 | [Índice da documentação](docs/README.md) | Visão geral de tudo dentro de `docs/` |
 | [Kasula Hub (painel web)](index.html) | App interativo offline-first para filtrar os 35 repos, gerar comandos `gh` e criar novo projeto |
+| [SYNAPSE (AI Agent Runtime)](projetos/synapse/README.md) | Runtime multi-agente local-first zero dependências: kernel ReAct & Swarm, memória híbrida BM25 + vetores RRF, Knowledge Graph, firewall de prompt injection, servidor MCP JSON-RPC 2.0, 12 tools sandbox e console web de 7 telas ([PT-BR](projetos/synapse/README.pt-BR.md)) |
 | [AEGIS CORE (software enterprise)](projetos/aegis-core/README.md) | Control Plane self-hosted: orquestrador DAG, cofre KMS AES-256-GCM, RBAC, auditoria SHA-256, SSE, OpenAPI 3.1, CLI e SDK ([PT-BR](projetos/aegis-core/README.pt-BR.md)) |
 | [Kit de Lançamento (Aegis Core)](projetos/aegis-core/docs/LAUNCH_KIT.md) | Playbook de crescimento orgânico, posts prontos (TabNews, Show HN, Reddit, LinkedIn, X) e script `publicar-repo.sh` |
 | [ECLIPSE ZERO (jogo original)](projetos/eclipse-zero/README.md) | Arcade orbital 1-toque em Canvas + Web Audio API, desafio diário, ghost replay e card PNG |
@@ -43,7 +44,8 @@ Em dezembro de 2026 o repositório foi totalmente limpo — os antigos arquivos 
 kasula-docs/
 ├── .github/workflows/
 │   ├── aegis-core-ci.yml                     # Testa o Aegis Core no Node.js 22
-│   └── docs-check.yml                        # Valida links, nomes e sintaxe no CI
+│   ├── docs-check.yml                        # Valida links, nomes e sintaxe no CI
+│   └── synapse-ci.yml                        # Testa o Synapse e roda benchmark no Node.js 22
 ├── .nojekyll                                 # Publicação direta no GitHub Pages
 ├── assets/
 │   ├── banner.svg                            # Banner do repositório
@@ -60,7 +62,8 @@ kasula-docs/
 │       └── roadmap.md
 ├── projetos/
 │   ├── aegis-core/                           # Control Plane enterprise (DAG, KMS AES-256-GCM, RBAC, Audit SHA-256)
-│   └── eclipse-zero/                         # Arcade orbital 1-toque (pasta autossuficiente)
+│   ├── eclipse-zero/                         # Arcade orbital 1-toque (pasta autossuficiente)
+│   └── synapse/                              # AI Agent Runtime (ReAct/Swarm, BM25+RRF, KG, Guardrails, MCP)
 ├── scripts/
 │   ├── check_docs.py                         # Verificador automático de Markdown (stdlib)
 │   └── organizar-github.sh                   # Script seguro (dry-run) para organizar a conta via gh
