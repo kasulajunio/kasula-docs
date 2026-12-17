@@ -1,0 +1,19 @@
+{
+  "name": "Aegis Core (Node.js 22)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Aegis Core Console",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "postAttachCommand": "echo 'Run: AEGIS_DEMO_MODE=true AEGIS_ALLOW_LOOPBACK_SANDBOX=true npm start'",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}

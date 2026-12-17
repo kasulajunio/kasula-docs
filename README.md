@@ -23,7 +23,8 @@ Em dezembro de 2026 o repositório foi totalmente limpo — os antigos arquivos 
 | --- | --- |
 | [Índice da documentação](docs/README.md) | Visão geral de tudo dentro de `docs/` |
 | [Kasula Hub (painel web)](index.html) | App interativo offline-first para filtrar os 35 repos, gerar comandos `gh` e criar novo projeto |
-| [AEGIS CORE (software enterprise)](projetos/aegis-core/README.md) | Control Plane self-hosted: orquestrador DAG, cofre KMS AES-256-GCM, RBAC, auditoria SHA-256, SSE, OpenAPI 3.1, CLI e SDK |
+| [AEGIS CORE (software enterprise)](projetos/aegis-core/README.md) | Control Plane self-hosted: orquestrador DAG, cofre KMS AES-256-GCM, RBAC, auditoria SHA-256, SSE, OpenAPI 3.1, CLI e SDK ([PT-BR](projetos/aegis-core/README.pt-BR.md)) |
+| [Kit de Lançamento (Aegis Core)](projetos/aegis-core/docs/LAUNCH_KIT.md) | Playbook de crescimento orgânico, posts prontos (TabNews, Show HN, Reddit, LinkedIn, X) e script `publicar-repo.sh` |
 | [ECLIPSE ZERO (jogo original)](projetos/eclipse-zero/README.md) | Arcade orbital 1-toque em Canvas + Web Audio API, desafio diário, ghost replay e card PNG |
 | [Inventário do GitHub](docs/github-inventario.md) | Auditoria completa dos 35 repositórios de `@kasulajunio`, alertas e plano de limpeza |
 | [Novo README de perfil](docs/perfil-github-readme.md) | Modelo pronto para atualizar `kasulajunio/kasulajunio` |

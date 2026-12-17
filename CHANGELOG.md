@@ -4,6 +4,20 @@ Todas as mudanças relevantes deste repositório são registradas aqui.
 
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.3.1] - 2026-12-17
+
+### Adicionado
+- **Kit de Lançamento & Open Source do Aegis Core** (`projetos/aegis-core/`):
+  - Capa oficial **Social Preview `1280×640`** (`assets/social-preview.png`) e diagrama visual do console (`assets/console-overview.svg`).
+  - **README bilíngue** voltado a adoção global: `README.md` (inglês, com comparativo vs Temporal/n8n/Vault e benchmarks reais) e `README.pt-BR.md` (português).
+  - Suíte reproduzível de benchmarks (`scripts/bench.mjs` / `npm run bench`): boot em `161.1 ms`, `80.8 MB` RSS, `34.322 ops/s` KMS encrypt, `70.831 ops/s` decrypt, `6.90 ms` para verificar 1.000 blocos SHA-256 e `8.6 ms` p50 em DAG de 9 nós.
+  - Script `scripts/publicar-repo.sh` (`--dry-run` padrão, `--publish` para criar `kasulajunio/aegis-core`, configurar 15 topics, ativar Discussions e publicar Release `v1.0.0`).
+  - Playbook `docs/LAUNCH_KIT.md` com calendário de 7 dias, posts prontos (TabNews, Show HN, Reddit, LinkedIn, X), roteiro de vídeo curto e listas `awesome-*`.
+  - `.devcontainer/devcontainer.json` (GitHub Codespaces), `.github/workflows/ci.yml` (standalone), templates de Issue/PR, `CONTRIBUTING.md` e `ROADMAP.md`.
+
+### Alterado
+- `docs/perfil-github-readme.md`, `index.html` (Kasula Hub) e `README.md` atualizados com o novo destaque visual `social-preview.png` do **Aegis Core**.
+
 ## [0.3.0] - 2026-12-17
 
 ### Adicionado

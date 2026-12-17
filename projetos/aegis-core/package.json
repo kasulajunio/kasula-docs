@@ -24,6 +24,7 @@
     "start": "node --no-warnings ./src/index.mjs",
     "dev": "AEGIS_DEMO_MODE=true node --no-warnings --watch ./src/index.mjs",
     "test": "node --no-warnings --test ./tests/*.test.mjs",
+    "bench": "node --no-warnings ./scripts/bench.mjs",
     "cli": "node --no-warnings ./bin/aegis.mjs",
     "keygen": "node --no-warnings ./bin/aegis.mjs keygen"
   },
