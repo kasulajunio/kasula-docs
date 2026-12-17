@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-label="Kasula Docs — Central de Documentação de Fabio7X e Fris Black Estúdio">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1014"/>
+      <stop offset="55%" stop-color="#0f1a20"/>
+      <stop offset="100%" stop-color="#132329"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#80d8a5"/>
+      <stop offset="60%" stop-color="#a7f9ee"/>
+      <stop offset="100%" stop-color="#eab75b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="84%" cy="32%" r="42%">
+      <stop offset="0%" stop-color="#80d8a5" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#a7f9ee" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0a1014" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#c6e2df" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="280" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="280" rx="18" fill="url(#grid)"/>
+  <rect width="1200" height="280" rx="18" fill="url(#glow)"/>
+  <rect x="0.5" y="0.5" width="1199" height="279" rx="17.5" fill="none" stroke="#c6e2df" stroke-opacity="0.16"/>
+
+  <!-- Top accent bar -->
+  <rect x="64" y="48" width="116" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- Status pill -->
+  <rect x="64" y="72" width="312" height="28" rx="14" fill="#80d8a5" fill-opacity="0.10" stroke="#80d8a5" stroke-opacity="0.35"/>
+  <circle cx="82" cy="86" r="4" fill="#80d8a5"/>
+  <text x="96" y="90.5" fill="#d2e4db" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="1.2">FABIO7X · FRIS BLACK ESTÚDIO</text>
+
+  <!-- Main title -->
+  <text x="64" y="168" fill="#f2fbf9" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.2">Kasula Docs</text>
+
+  <!-- Subtitle -->
+  <text x="64" y="208" fill="#c6dfdc" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="400">Central de documentação, arquitetura e mapa dos projetos no GitHub</text>
+
+  <!-- Right geometric emblem -->
+  <g transform="translate(950, 48)">
+    <rect x="0" y="0" width="184" height="184" rx="20" fill="#0d171c" stroke="#c6e2df" stroke-opacity="0.18"/>
+    <rect x="24" y="24" width="136" height="136" rx="12" fill="none" stroke="#80d8a5" stroke-opacity="0.28" stroke-dasharray="6 6"/>
+    <!-- Stylized K / folded pages mark -->
+    <rect x="48" y="48" width="18" height="88" rx="4" fill="#f2fbf9"/>
+    <polygon points="74,92 122,48 140,48 94,92" fill="#80d8a5"/>
+    <polygon points="74,92 140,136 120,136 74,104" fill="#a7f9ee"/>
+    <circle cx="132" cy="92" r="7" fill="#eab75b"/>
+  </g>
+
+  <!-- Footer metadata line -->
+  <text x="64" y="244" fill="#80d8a5" fill-opacity="0.75" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="0.8">PT-BR  ·  MARKDOWN PURO  ·  MOBILE-FIRST  ·  BASE LIMPA</text>
+</svg>
