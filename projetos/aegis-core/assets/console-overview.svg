@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" role="img" aria-label="Aegis Core Web Console UI Overview">
+  <defs>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b111e"/>
+      <stop offset="100%" stop-color="#06090f"/>
+    </linearGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#94a3b8" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+
+  <!-- Browser Window Frame -->
+  <rect x="2" y="2" width="1116" height="516" rx="14" fill="url(#win)" stroke="#334155" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1116" height="36" rx="14" fill="#0d1424"/>
+  <rect x="2" y="24" width="1116" height="14" fill="#0d1424"/>
+  <line x1="2" y1="38" x2="1118" y2="38" stroke="#1e293b"/>
+  <circle cx="22" cy="20" r="5" fill="#f43f5e" fill-opacity="0.8"/>
+  <circle cx="38" cy="20" r="5" fill="#f59e0b" fill-opacity="0.8"/>
+  <circle cx="54" cy="20" r="5" fill="#10b981" fill-opacity="0.8"/>
+  <rect x="380" y="9" width="360" height="22" rx="6" fill="#06090f" stroke="#1e293b"/>
+  <text x="560" y="23" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="11">http://127.0.0.1:8080 · Aegis Core Console</text>
+
+  <!-- Sidebar -->
+  <rect x="2" y="38" width="188" height="480" fill="#080d17"/>
+  <line x1="190" y1="38" x2="190" y2="518" stroke="#1e293b"/>
+  <text x="20" y="66" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">AEGIS CORE</text>
+  <rect x="16" y="78" width="158" height="24" rx="5" fill="#0f172a" stroke="#1e293b"/>
+  <text x="26" y="94" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="10.5">Fris Black Enterprise ▾</text>
+
+  <g font-family="system-ui,sans-serif" font-size="11" fill="#94a3b8">
+    <rect x="14" y="118" width="162" height="26" rx="6" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.3"/>
+    <text x="26" y="135" fill="#38bdf8" font-weight="700">◈  Command Center</text>
+    <text x="26" y="164">⬡  Workflows Studio</text>
+    <text x="26" y="190">▶  Runs &amp; Replay</text>
+    <text x="26" y="216">✓  Approvals &amp; DLQ</text>
+    <text x="26" y="242">⌘  Secrets Vault (KMS)</text>
+    <text x="26" y="268">⇄  Triggers &amp; Sandbox</text>
+    <text x="26" y="294">⛓  Audit Ledger</text>
+    <text x="26" y="320">◎  Access &amp; IAM</text>
+    <text x="26" y="346">{ } API Explorer</text>
+  </g>
+  <rect x="16" y="468" width="158" height="34" rx="6" fill="#0d1424" stroke="#1e293b"/>
+  <circle cx="32" cy="485" r="8" fill="#10b981"/>
+  <text x="48" y="482" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10" font-weight="700">owner@aegis.local</text>
+  <text x="48" y="494" fill="#64748b" font-family="ui-monospace,monospace" font-size="9">OWNER · RBAC</text>
+
+  <!-- Main Content -->
+  <!-- Topbar inside app -->
+  <line x1="190" y1="78" x2="1118" y2="78" stroke="#1e293b"/>
+  <text x="210" y="63" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700">Command Center &amp; Live DAG Execution</text>
+  <rect x="990" y="49" width="108" height="20" rx="10" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.4"/>
+  <circle cx="1003" cy="59" r="3.5" fill="#10b981"/>
+  <text x="1012" y="63" fill="#34d399" font-family="ui-monospace,monospace" font-size="10" font-weight="700">SSE LIVE</text>
+
+  <!-- 5 KPI Cards -->
+  <g transform="translate(210 94)">
+    <rect x="0" y="0" width="166" height="62" rx="8" fill="#0d1320" stroke="#1e293b"/>
+    <text x="12" y="20" fill="#64748b" font-family="ui-monospace,monospace" font-size="9.5">SUCCESS RATE</text>
+    <text x="12" y="46" fill="#10b981" font-family="system-ui,sans-serif" font-size="22" font-weight="800">99.2%</text>
+
+    <rect x="180" y="0" width="166" height="62" rx="8" fill="#0d1320" stroke="#1e293b"/>
+    <text x="192" y="20" fill="#64748b" font-family="ui-monospace,monospace" font-size="9.5">9-NODE DAG p50</text>
+    <text x="192" y="46" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="22" font-weight="800">8.6 ms</text>
+
+    <rect x="360" y="0" width="166" height="62" rx="8" fill="#0d1320" stroke="#1e293b"/>
+    <text x="372" y="20" fill="#64748b" font-family="ui-monospace,monospace" font-size="9.5">KMS ENCRYPT</text>
+    <text x="372" y="46" fill="#a78bfa" font-family="system-ui,sans-serif" font-size="20" font-weight="800">34.3k/s</text>
+
+    <rect x="540" y="0" width="166" height="62" rx="8" fill="#0d1320" stroke="#1e293b"/>
+    <text x="552" y="20" fill="#64748b" font-family="ui-monospace,monospace" font-size="9.5">AUDIT CHAIN</text>
+    <text x="552" y="46" fill="#10b981" font-family="system-ui,sans-serif" font-size="18" font-weight="800">VERIFIED</text>
+
+    <rect x="720" y="0" width="168" height="62" rx="8" fill="#0d1320" stroke="#1e293b"/>
+    <text x="732" y="20" fill="#64748b" font-family="ui-monospace,monospace" font-size="9.5">IDLE MEMORY</text>
+    <text x="732" y="46" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="20" font-weight="800">80.8 MB</text>
+  </g>
+
+  <!-- DAG Panel -->
+  <g transform="translate(210 172)">
+    <rect x="0" y="0" width="888" height="202" rx="9" fill="#06090f" stroke="#1e293b"/>
+    <rect x="0" y="0" width="888" height="202" rx="9" fill="url(#dots)"/>
+    <text x="14" y="20" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="10" font-weight="700">DAG · onboarding-zero-trust (v1) · parallel fan-out + conditional branch + secret redaction</text>
+
+    <!-- Edges -->
+    <g fill="none" stroke-width="2">
+      <path d="M 156 112 C 190 112, 185 64, 218 64" stroke="#10b981"/>
+      <path d="M 156 112 L 218 112" stroke="#10b981"/>
+      <path d="M 156 112 C 190 112, 185 160, 218 160" stroke="#10b981"/>
+      <path d="M 358 64 C 390 64, 388 112, 420 112" stroke="#10b981"/>
+      <path d="M 358 112 L 420 112" stroke="#10b981"/>
+      <path d="M 358 160 C 390 160, 388 112, 420 112" stroke="#10b981"/>
+      <path d="M 548 112 C 580 112, 578 76, 610 76" stroke="#38bdf8" stroke-dasharray="5 4"/>
+      <path d="M 548 112 C 580 112, 578 152, 610 152" stroke="#475569" stroke-opacity="0.5"/>
+      <path d="M 744 76 L 784 76" stroke="#38bdf8"/>
+    </g>
+
+    <!-- Nodes -->
+    <g font-family="system-ui,sans-serif">
+      <rect x="20" y="90" width="136" height="44" rx="7" fill="#0e1525" stroke="#10b981" stroke-width="1.5"/>
+      <text x="32" y="107" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">ƒ TRANSFORM</text>
+      <text x="32" y="123" fill="#f1f5f9" font-size="11" font-weight="700">normalize</text>
+
+      <rect x="218" y="42" width="140" height="42" rx="7" fill="#0e1525" stroke="#10b981" stroke-width="1.5"/>
+      <text x="230" y="58" fill="#a78bfa" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">⌘ CRYPTO · SHA256</text>
+      <text x="230" y="74" fill="#f1f5f9" font-size="11" font-weight="700">identity_hash</text>
+
+      <rect x="218" y="91" width="140" height="42" rx="7" fill="#0e1525" stroke="#10b981" stroke-width="1.5"/>
+      <text x="230" y="107" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">ƒ TRANSFORM · KYC</text>
+      <text x="230" y="123" fill="#f1f5f9" font-size="11" font-weight="700">risk_score</text>
+
+      <rect x="218" y="140" width="140" height="42" rx="7" fill="#0e1525" stroke="#10b981" stroke-width="1.5"/>
+      <text x="230" y="156" fill="#a78bfa" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">⌘ HMAC · VAULT</text>
+      <text x="230" y="172" fill="#f1f5f9" font-size="11" font-weight="700">sign_event</text>
+
+      <rect x="420" y="90" width="128" height="44" rx="7" fill="#0e1525" stroke="#10b981" stroke-width="1.5"/>
+      <text x="432" y="107" fill="#f59e0b" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">◇ BRANCH</text>
+      <text x="432" y="123" fill="#f1f5f9" font-size="11" font-weight="700">risk_gate</text>
+
+      <rect x="610" y="54" width="134" height="44" rx="7" fill="#0e1525" stroke="#38bdf8" stroke-width="2"/>
+      <text x="622" y="71" fill="#10b981" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">⇄ HTTP · RETRY ×3</text>
+      <text x="622" y="87" fill="#f1f5f9" font-size="11" font-weight="700">provision_api</text>
+
+      <rect x="610" y="130" width="134" height="42" rx="7" fill="#0e1525" stroke="#475569" stroke-dasharray="4 3" opacity="0.6"/>
+      <text x="622" y="147" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">◉ SKIPPED</text>
+      <text x="622" y="163" fill="#94a3b8" font-size="11" font-weight="700">escalate_soc</text>
+
+      <rect x="784" y="54" width="84" height="44" rx="7" fill="#0e1525" stroke="#334155"/>
+      <text x="795" y="71" fill="#2dd4bf" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700">▤ KV</text>
+      <text x="795" y="87" fill="#f1f5f9" font-size="11" font-weight="700">persist</text>
+    </g>
+  </g>
+
+  <!-- Bottom Split: Audit Ledger & Redacted Log -->
+  <g transform="translate(210 388)">
+    <rect x="0" y="0" width="436" height="112" rx="9" fill="#0d1320" stroke="#1e293b"/>
+    <text x="14" y="21" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="11" font-weight="700">⛓ SHA-256 Immutable Audit Ledger</text>
+    <text x="358" y="21" fill="#10b981" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">1000 in 6.9ms</text>
+    <g font-family="ui-monospace,monospace" font-size="9.5" fill="#94a3b8">
+      <text x="14" y="44">#104  secret.rotated    production:PAYMENTS_KEY  <tspan fill="#34d399">8f2a→d6c1</tspan></text>
+      <text x="14" y="64">#103  approval.approved run_9a1c88b2 (SRE)       <tspan fill="#34d399">4b09→8f2a</tspan></text>
+      <text x="14" y="84">#102  run.started       onboarding-zero-trust    <tspan fill="#34d399">19ef→4b09</tspan></text>
+      <text x="14" y="102">#101  auth.login.ok     owner@aegis.local        <tspan fill="#34d399">0000→19ef</tspan></text>
+    </g>
+
+    <rect x="452" y="0" width="436" height="112" rx="9" fill="#0d1320" stroke="#1e293b"/>
+    <text x="466" y="21" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="11" font-weight="700">⌘ Automatic Secret Redaction (Step Output)</text>
+    <g font-family="ui-monospace,monospace" font-size="9.8" fill="#cbd5e1">
+      <text x="466" y="46">{</text>
+      <text x="480" y="63">"url": "https://api.example/v1/tenants",</text>
+      <text x="480" y="80">"authorization": "Bearer <tspan fill="#fbbf24" font-weight="700">[REDACTED:PAYMENTS_API_KEY]</tspan>",</text>
+      <text x="480" y="97">"signature": "hmac-sha256=9c44e0a8..."  }</text>
+    </g>
+  </g>
+</svg>
