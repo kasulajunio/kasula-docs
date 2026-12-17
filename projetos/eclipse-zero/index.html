@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>ECLIPSE ZERO — Arcade Orbital</title>
+  <meta name="description" content="Salte de órbita em órbita com um único toque. Física gravitacional, áudio procedural, desafio diário e card compartilhável.">
+  <meta name="theme-color" content="#060d11">
+  <meta property="og:title" content="ECLIPSE ZERO — Arcade Orbital">
+  <meta property="og:description" content="Um toque para soltar da órbita. Encaixe o alinhamento perfeito e desafie o ranking do dia.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/cover.png">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Área de jogo Eclipse Zero"></canvas>
+
+  <!-- HUD em jogo (flutuante, mínimo) -->
+  <header class="hud" id="hud" aria-hidden="true">
+    <div class="hud-left">
+      <div class="hud-score" id="hud-score">0</div>
+      <div class="hud-sub">
+        <span id="hud-orbits">0 órbitas</span>
+        <span class="sep">·</span>
+        <span id="hud-biome">Costa Estelar</span>
+      </div>
+      <div class="hud-combo" id="hud-combo"></div>
+    </div>
+
+    <div class="hud-right">
+      <div class="shield-meter" id="shield-meter" title="Colete 3 fragmentos para ativar o escudo">
+        <span class="pip" id="pip-0"></span>
+        <span class="pip" id="pip-1"></span>
+        <span class="pip" id="pip-2"></span>
+        <span class="shield-tag" id="shield-tag">ESCUDO</span>
+      </div>
+      <button type="button" class="icon-btn" id="btn-mute" aria-label="Alternar som" title="Som (M)">♪</button>
+      <button type="button" class="icon-btn" id="btn-pause" aria-label="Pausar jogo" title="Pausar (P)">❚❚</button>
+    </div>
+  </header>
+
+  <div class="tap-hint" id="tap-hint" aria-live="polite">
+    TOQUE OU ESPAÇO PARA SALTAR
+  </div>
+
+  <div class="biome-banner" id="biome-banner" aria-live="polite"></div>
+
+  <!-- Tela inicial transparente sobre o universo vivo -->
+  <section class="overlay is-visible" id="screen-title" aria-label="Menu principal">
+    <div class="title-wrap">
+      <div class="eyebrow">FABIO7X · FRIS BLACK ESTÚDIO</div>
+      <h1 class="game-title">ECLIPSE <span>ZERO</span></h1>
+      <p class="tagline">Solte da órbita no instante exato. Raspe no anel dourado para dobrar o combo.</p>
+
+      <div class="mode-switch" role="group" aria-label="Modo de jogo">
+        <button type="button" class="mode-btn is-active" id="mode-endless" data-mode="endless" aria-pressed="true">
+          Infinito
+          <small id="best-endless">Melhor: 0</small>
+        </button>
+        <button type="button" class="mode-btn" id="mode-daily" data-mode="daily" aria-pressed="false">
+          Desafio do Dia
+          <small id="best-daily">17/12/2026</small>
+        </button>
+      </div>
+
+      <button type="button" class="cta-play" id="btn-play">
+        JOGAR
+      </button>
+
+      <div class="quick-opts">
+        <button type="button" class="pill-toggle is-on" id="opt-aim" aria-pressed="true">Mira: ligada</button>
+        <button type="button" class="pill-toggle is-on" id="opt-sound" aria-pressed="true">Som: ligado</button>
+        <button type="button" class="pill-toggle is-on" id="opt-ghost" aria-pressed="true">Ghost: ligado</button>
+      </div>
+
+      <div class="medals-row" id="medals-row" aria-label="Medalhas"></div>
+
+      <div class="title-foot">
+        <span>Toque / Espaço: saltar</span>
+        <span>·</span>
+        <span>Mira desligada = +25% pts</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pausa -->
+  <section class="overlay" id="screen-pause" aria-label="Jogo pausado">
+    <div class="card">
+      <div class="eyebrow">PAUSADO</div>
+      <h2 class="card-title">Órbita suspensa</h2>
+      <div class="card-actions">
+        <button type="button" class="cta-play" id="btn-resume">CONTINUAR</button>
+        <div class="row-actions">
+          <button type="button" class="sec-btn" id="btn-pause-restart">Reiniciar</button>
+          <button type="button" class="sec-btn" id="btn-pause-menu">Menu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fim de partida -->
+  <section class="overlay" id="screen-over" aria-label="Fim de partida">
+    <div class="card">
+      <div class="eyebrow" id="over-mode-label">MODO INFINITO</div>
+      <div class="over-reason" id="over-reason">Perdido no vácuo</div>
+      <div class="over-score" id="over-score">0</div>
+      <div class="over-best" id="over-best">Recorde: 0</div>
+
+      <div class="over-grid">
+        <div class="over-stat">
+          <span>ÓRBITAS</span>
+          <strong id="over-orbits">0</strong>
+        </div>
+        <div class="over-stat">
+          <span>COMBO MÁX</span>
+          <strong id="over-combo">×1</strong>
+        </div>
+        <div class="over-stat">
+          <span>ECLIPSES</span>
+          <strong id="over-eclipses">0</strong>
+        </div>
+        <div class="over-stat">
+          <span>BIOMA</span>
+          <strong id="over-biome">Costa</strong>
+        </div>
+      </div>
+
+      <div class="unlock-line" id="over-unlock"></div>
+
+      <div class="card-actions">
+        <button type="button" class="cta-play" id="btn-retry">JOGAR DE NOVO</button>
+        <div class="row-actions">
+          <button type="button" class="sec-btn sec-accent" id="btn-share-text">Compartilhar</button>
+          <button type="button" class="sec-btn" id="btn-share-card">Baixar Card PNG</button>
+        </div>
+        <button type="button" class="ghost-link" id="btn-over-menu">Voltar ao menu</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/rng.js"></script>
+  <script src="./js/biomes.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/game.js"></script>
+</body>
+</html>
