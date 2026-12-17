@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>ECLIPSE ZERO — Arcade Orbital</title>
-  <meta name="description" content="Salte de órbita em órbita com um único toque. Física gravitacional, áudio procedural, desafio diário e card compartilhável.">
+  <meta name="description" content="Salte de órbita em órbita com um único toque. Buracos negros, foco temporal, 6 naves desbloqueáveis, áudio procedural, desafio diário e card PNG.">
   <meta name="theme-color" content="#060d11">
   <meta property="og:title" content="ECLIPSE ZERO — Arcade Orbital">
-  <meta property="og:description" content="Um toque para soltar da órbita. Encaixe o alinhamento perfeito e desafie o ranking do dia.">
+  <meta property="og:description" content="Um toque para soltar da órbita. Encaixe o alinhamento perfeito, dispare em buracos negros e desafie seus amigos.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="./assets/cover.png">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -17,7 +17,7 @@
 <body>
   <canvas id="game" aria-label="Área de jogo Eclipse Zero"></canvas>
 
-  <!-- HUD em jogo (flutuante, mínimo) -->
+  <!-- HUD em jogo -->
   <header class="hud" id="hud" aria-hidden="true">
     <div class="hud-left">
       <div class="hud-score" id="hud-score">0</div>
@@ -27,6 +27,7 @@
         <span id="hud-biome">Costa Estelar</span>
       </div>
       <div class="hud-combo" id="hud-combo"></div>
+      <div class="hud-challenge" id="hud-challenge"></div>
     </div>
 
     <div class="hud-right">
@@ -41,6 +42,12 @@
     </div>
   </header>
 
+  <!-- Botão tátil de Foco Temporal (segurar = slow-mo) -->
+  <button type="button" class="focus-btn" id="btn-focus" aria-label="Segurar para câmera lenta">
+    <span class="focus-label">FOCO</span>
+    <span class="focus-track"><span class="focus-fill" id="focus-fill"></span></span>
+  </button>
+
   <div class="tap-hint" id="tap-hint" aria-live="polite">
     TOQUE OU ESPAÇO PARA SALTAR
   </div>
@@ -52,7 +59,9 @@
     <div class="title-wrap">
       <div class="eyebrow">FABIO7X · FRIS BLACK ESTÚDIO</div>
       <h1 class="game-title">ECLIPSE <span>ZERO</span></h1>
-      <p class="tagline">Solte da órbita no instante exato. Raspe no anel dourado para dobrar o combo.</p>
+      <p class="tagline" id="title-tagline">Solte da órbita no instante exato. Raspe no arco dourado e acelere em buracos negros.</p>
+
+      <div class="challenge-pill" id="title-challenge"></div>
 
       <div class="mode-switch" role="group" aria-label="Modo de jogo">
         <button type="button" class="mode-btn is-active" id="mode-endless" data-mode="endless" aria-pressed="true">
@@ -69,19 +78,48 @@
         JOGAR
       </button>
 
+      <div class="sub-nav">
+        <button type="button" class="sec-btn" id="btn-open-hangar">
+          ✦ Hangar <span class="mini-count" id="hangar-count">1/6</span>
+        </button>
+        <button type="button" class="sec-btn" id="btn-open-ranks">
+          ▲ Recordes
+        </button>
+      </div>
+
       <div class="quick-opts">
         <button type="button" class="pill-toggle is-on" id="opt-aim" aria-pressed="true">Mira: ligada</button>
         <button type="button" class="pill-toggle is-on" id="opt-sound" aria-pressed="true">Som: ligado</button>
         <button type="button" class="pill-toggle is-on" id="opt-ghost" aria-pressed="true">Ghost: ligado</button>
       </div>
 
-      <div class="medals-row" id="medals-row" aria-label="Medalhas"></div>
-
       <div class="title-foot">
         <span>Toque / Espaço: saltar</span>
         <span>·</span>
-        <span>Mira desligada = +25% pts</span>
+        <span>Shift / FOCO: slow-mo</span>
       </div>
+    </div>
+  </section>
+
+  <!-- Hangar (6 naves desbloqueáveis) -->
+  <section class="overlay" id="screen-hangar" aria-label="Hangar de naves">
+    <div class="card card-wide">
+      <div class="eyebrow">HANGAR</div>
+      <h2 class="card-title">Escolha sua sonda</h2>
+      <div class="ships-grid" id="ships-grid"></div>
+      <button type="button" class="sec-btn" id="btn-close-hangar" style="width:100%; margin-top:14px;">Fechar</button>
+    </div>
+  </section>
+
+  <!-- Recordes & Medalhas -->
+  <section class="overlay" id="screen-ranks" aria-label="Recordes locais">
+    <div class="card card-wide">
+      <div class="eyebrow">CARREIRA LOCAL</div>
+      <h2 class="card-title">Recordes &amp; Medalhas</h2>
+      <div class="career-strip" id="career-strip"></div>
+      <div class="rank-list" id="rank-list"></div>
+      <div class="medals-row" id="medals-row" style="margin-top:14px;"></div>
+      <button type="button" class="sec-btn" id="btn-close-ranks" style="width:100%; margin-top:14px;">Fechar</button>
     </div>
   </section>
 
@@ -132,7 +170,7 @@
       <div class="card-actions">
         <button type="button" class="cta-play" id="btn-retry">JOGAR DE NOVO</button>
         <div class="row-actions">
-          <button type="button" class="sec-btn sec-accent" id="btn-share-text">Compartilhar</button>
+          <button type="button" class="sec-btn sec-accent" id="btn-share-text">Desafiar amigo</button>
           <button type="button" class="sec-btn" id="btn-share-card">Baixar Card PNG</button>
         </div>
         <button type="button" class="ghost-link" id="btn-over-menu">Voltar ao menu</button>

@@ -7,8 +7,8 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 ## [0.2.0] - 2026-12-17
 
 ### Adicionado
-- **ECLIPSE ZERO** (`projetos/eclipse-zero/`): jogo arcade orbital original de um toque criado do zero (HTML5 Canvas + Web Audio API procedural, física gravitacional, 4 tipos de astro, 4 biomas dinâmicos, Desafio do Dia determinístico, ghost replay, 6 medalhas, card PNG 1080×1080 compartilhável, arte de capa `assets/cover.png` e PWA `manifest.json`). Pasta autossuficiente pronta para extrair para um repositório próprio.
-- **Kasula Hub** (`index.html`, `site/styles.css`, `site/data.js`, `site/app.js`, `assets/favicon.svg`, `.nojekyll`): painel web interativo, offline-first e *mobile-first* (tema escuro/claro) com busca e filtros dos 35 repositórios, sincronização opcional com a API pública do GitHub, gerador dinâmico de comandos `gh`, checklist de alertas salvo em `localStorage`, forja de novo projeto e cópia rápida do novo README de perfil.
+- **ECLIPSE ZERO** (`projetos/eclipse-zero/`): jogo arcade orbital original de um toque criado do zero (HTML5 Canvas com brilho aditivo + Web Audio API procedural com filtro dinâmico/arpejo/hi-hat, 5 tipos de astro incluindo Buraco Negro, Portais de Warp, Foco Temporal slow-mo, Modo Hiper, Hangar com 6 naves desbloqueáveis, 4 biomas, Desafio do Dia, links de desafio `?seed=&target=`, ghost replay, Top 5 local, 8 medalhas, card PNG 1080×1080, arte de capa `assets/cover.png` e PWA offline com `sw.js`).
+- **Kasula Hub** (`index.html`, `site/styles.css`, `site/data.js`, `site/app.js`, `assets/favicon.svg`, `.nojekyll`): painel web interativo, offline-first e *mobile-first* (tema escuro/claro) com destaque visual para o *Eclipse Zero*, busca e filtros dos 35 repositórios, sincronização opcional com a API pública do GitHub, gerador dinâmico de comandos `gh`, checklist de alertas salvo em `localStorage`, forja de novo projeto e cópia rápida do novo README de perfil.
 - Arquivo `LICENSE` oficial (MIT).
 - Banner próprio em `assets/banner.svg`.
 - Nova estrutura limpa em português (`docs/README.md`, `docs/novo-projeto/`, `docs/decisoes/`).
