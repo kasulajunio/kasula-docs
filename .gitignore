@@ -23,6 +23,7 @@ build/
 # Segredos e variáveis locais
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 
