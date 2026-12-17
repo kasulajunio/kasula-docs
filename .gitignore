@@ -1,0 +1,31 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node (caso adicione ferramentas no futuro)
+node_modules/
+dist/
+build/
+
+# Segredos e variáveis locais
+.env
+.env.*
+*.pem
+*.key
+
+# Logs e temporários
+*.log
+tmp/
