@@ -7,6 +7,7 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 ## [0.2.0] - 2026-12-17
 
 ### Adicionado
+- **Kasula Hub** (`index.html`, `site/styles.css`, `site/data.js`, `site/app.js`, `assets/favicon.svg`, `.nojekyll`): painel web interativo, offline-first e *mobile-first* (tema escuro/claro) com busca e filtros dos 35 repositórios, sincronização opcional com a API pública do GitHub, gerador dinâmico de comandos `gh`, checklist de alertas salvo em `localStorage`, forja de novo projeto e cópia rápida do novo README de perfil.
 - Arquivo `LICENSE` oficial (MIT).
 - Banner próprio em `assets/banner.svg`.
 - Nova estrutura limpa em português (`docs/README.md`, `docs/novo-projeto/`, `docs/decisoes/`).

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kasula Hub — Fabio7X · Fris Black Estúdio</title>
+  <meta name="description" content="Central interativa e mobile-first para organizar os projetos de Fabio7X no GitHub, gerar comandos de faxina e iniciar um novo projeto do zero.">
+  <meta name="theme-color" content="#080d10">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="site/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#topo">
+        <img src="assets/favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <strong>Kasula Hub</strong>
+          <span>FABIO7X · FRIS BLACK ESTÚDIO</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="btn-sync" title="Buscar dados públicos atuais no GitHub">
+          <span aria-hidden="true">↻</span>
+          <span class="hide-xs">Sincronizar GitHub</span>
+        </button>
+        <a class="btn hide-xs" href="https://github.com/kasulajunio/kasula-docs" target="_blank" rel="noopener noreferrer">
+          Repositório ↗
+        </a>
+        <button type="button" class="btn btn-icon" id="btn-theme" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          ◐
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="topo">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="pill-status">
+            <span class="dot-pulse" aria-hidden="true"></span>
+            <span>LABORATÓRIO CRIATIVO · BASE LIMPA</span>
+          </div>
+          <h1>Central do seu GitHub</h1>
+          <p class="hero-sub">
+            Todos os repositórios de <strong>@kasulajunio</strong> organizados num só lugar.
+            Marque o que manter, arquivar ou apagar, copie o comando pronto para o Termux e gere a base do seu próximo projeto do zero.
+          </p>
+        </div>
+        <div class="sync-note" id="sync-status">
+          Snapshot auditado: 17/12/2026
+        </div>
+      </div>
+
+      <div class="stats-grid" aria-label="Resumo dos repositórios">
+        <button type="button" class="stat-card" data-jump-group="all">
+          <span class="stat-label">Total</span>
+          <span class="stat-value" id="kpi-total">35</span>
+          <span class="stat-hint">repositórios públicos</span>
+        </button>
+        <button type="button" class="stat-card stat-mint" data-jump-group="D">
+          <span class="stat-label">Principais</span>
+          <span class="stat-value" id="kpi-main">17</span>
+          <span class="stat-hint">para manter e evoluir</span>
+        </button>
+        <button type="button" class="stat-card stat-cyan" data-jump-group="pages">
+          <span class="stat-label">No ar</span>
+          <span class="stat-value" id="kpi-pages">9</span>
+          <span class="stat-hint">sites ativos no Pages</span>
+        </button>
+        <button type="button" class="stat-card stat-amber" data-jump-group="archive-sel">
+          <span class="stat-label">Arquivar</span>
+          <span class="stat-value" id="kpi-archive">5</span>
+          <span class="stat-hint">marcados por você</span>
+        </button>
+        <button type="button" class="stat-card stat-danger" data-jump-group="delete-sel">
+          <span class="stat-label">Apagar</span>
+          <span class="stat-value" id="kpi-delete">5</span>
+          <span class="stat-hint">marcados por você</span>
+        </button>
+      </div>
+    </section>
+
+    <nav class="tabs-bar" role="tablist" aria-label="Seções do painel">
+      <button type="button" class="tab-btn" role="tab" id="tab-projetos" aria-controls="panel-projetos" aria-selected="true" data-tab="projetos">
+        Projetos <span class="tab-count" id="count-tab-projetos">35</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-faxina" aria-controls="panel-faxina" aria-selected="false" data-tab="faxina">
+        Faxina &amp; Comandos <span class="tab-count" id="count-tab-alerts">7</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-novo" aria-controls="panel-novo" aria-selected="false" data-tab="novo">
+        Novo Projeto
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-perfil" aria-controls="panel-perfil" aria-selected="false" data-tab="perfil">
+        Perfil README
+      </button>
+    </nav>
+
+    <!-- ABA 1: PROJETOS -->
+    <section class="panel is-active" id="panel-projetos" role="tabpanel" aria-labelledby="tab-projetos">
+      <div class="controls-bar">
+        <div class="controls-row">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input type="search" id="search-input" class="search-input" placeholder="Buscar por nome, descrição, linguagem ou topic..." autocomplete="off">
+            <span class="kbd-hint" aria-hidden="true">/</span>
+          </div>
+          <select id="area-select" class="select-input" aria-label="Filtrar por área">
+            <option value="all">Todas as áreas</option>
+            <option value="apps">Apps &amp; Lojas</option>
+            <option value="games">Jogos</option>
+            <option value="ai">IA &amp; Automação</option>
+            <option value="security">Segurança &amp; Termux</option>
+            <option value="studio">Estúdio &amp; Comunidade</option>
+            <option value="inactive">Inativos / Revisão</option>
+          </select>
+          <select id="sort-select" class="select-input" aria-label="Ordenar repositórios">
+            <option value="recent">Mais recentes</option>
+            <option value="group">Prioridade (D → A)</option>
+            <option value="size">Maior tamanho</option>
+            <option value="name">Nome (A → Z)</option>
+          </select>
+        </div>
+
+        <div class="chips" role="group" aria-label="Filtro rápido por grupo">
+          <button type="button" class="chip" data-group="all" id="chip-all" aria-pressed="true">Todos (35)</button>
+          <button type="button" class="chip" data-group="D" id="chip-D" aria-pressed="false">Principais (17)</button>
+          <button type="button" class="chip" data-group="C" id="chip-C" aria-pressed="false">Demos (8)</button>
+          <button type="button" class="chip" data-group="B" id="chip-B" aria-pressed="false">Revisar (5)</button>
+          <button type="button" class="chip" data-group="A" id="chip-A" aria-pressed="false">Prontos p/ apagar (5)</button>
+          <button type="button" class="chip" data-group="pages" id="chip-pages" aria-pressed="false">Online no Pages (9)</button>
+          <button type="button" class="chip" data-group="alerts" id="chip-alerts" aria-pressed="false">Com alerta</button>
+          <button type="button" class="chip" data-group="pin" id="chip-pin" aria-pressed="false">Sugeridos p/ fixar (6)</button>
+        </div>
+      </div>
+
+      <div class="results-meta">
+        <span id="results-count">Mostrando 35 de 35 repositórios</span>
+        <div class="controls-row">
+          <button type="button" class="btn btn-sm" id="btn-reset-actions">Restaurar sugestões</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-goto-cmd">Ver comandos gerados →</button>
+        </div>
+      </div>
+
+      <div class="repo-grid" id="repo-grid"></div>
+    </section>
+
+    <!-- ABA 2: FAXINA & COMANDOS -->
+    <section class="panel" id="panel-faxina" role="tabpanel" aria-labelledby="tab-faxina">
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <h2>Gerador de comandos para Termux / Linux</h2>
+            <p>Montado automaticamente a partir do que você marcou em <strong>Projetos</strong>. Nenhuma alteração acontece até você rodar no seu terminal com <code>gh</code>.</p>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-sm btn-primary" id="btn-copy-cmd">Copiar comandos</button>
+            <button type="button" class="btn btn-sm" id="btn-dl-cmd">Baixar .sh</button>
+          </div>
+        </div>
+
+        <div class="subtabs" role="group" aria-label="Tipo de comando">
+          <button type="button" class="chip" data-cmd="meta" aria-pressed="true">Metadados (reversível)</button>
+          <button type="button" class="chip" data-cmd="archive" aria-pressed="false">Arquivar marcados</button>
+          <button type="button" class="chip" data-cmd="delete" aria-pressed="false">Apagar marcados</button>
+          <button type="button" class="chip" data-cmd="all" aria-pressed="false">Script completo</button>
+        </div>
+
+        <pre class="code-box" id="cmd-output"></pre>
+      </div>
+
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <h2>Checklist de alertas e ajustes manuais</h2>
+            <p>Seu progresso fica salvo automaticamente neste navegador.</p>
+          </div>
+          <span class="badge badge-mint" id="checklist-badge">0 / 7 concluídos</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="checklist-bar"></div>
+        </div>
+        <div class="alert-list" id="alert-list"></div>
+      </div>
+    </section>
+
+    <!-- ABA 3: NOVO PROJETO -->
+    <section class="panel" id="panel-novo" role="tabpanel" aria-labelledby="tab-novo">
+      <div class="two-col">
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2>Forja de novo projeto</h2>
+              <p>Preencha o básico para começar o próximo projeto já limpo, documentado e com licença MIT.</p>
+            </div>
+          </div>
+
+          <div class="chips" style="margin-bottom: 14px;" aria-label="Modelos rápidos">
+            <button type="button" class="chip" data-preset="web" aria-pressed="false">App Web</button>
+            <button type="button" class="chip" data-preset="game" aria-pressed="false">Jogo HTML5</button>
+            <button type="button" class="chip" data-preset="termux" aria-pressed="false">Script Termux</button>
+            <button type="button" class="chip" data-preset="android" aria-pressed="false">App Android</button>
+          </div>
+
+          <div class="field">
+            <label for="np-name">Nome do projeto <code id="np-slug-preview">meu-projeto</code></label>
+            <input type="text" id="np-name" class="text-input" value="Fris Studio Core" maxlength="60">
+          </div>
+
+          <div class="field">
+            <label for="np-summary">Resumo em 1 frase</label>
+            <input type="text" id="np-summary" class="text-input" value="Ferramenta leve e mobile-first feita para organizar e lançar ideias direto do celular." maxlength="180">
+          </div>
+
+          <div class="field">
+            <label for="np-stack">Plataforma / Stack</label>
+            <input type="text" id="np-stack" class="text-input" value="HTML, CSS e JavaScript puro (offline-first)" maxlength="100">
+          </div>
+
+          <div class="field">
+            <label for="np-mvp">Itens do MVP (1 por linha)</label>
+            <textarea id="np-mvp" class="textarea-input">Interface responsiva para celular com tema escuro e claro
+Salvar dados localmente sem precisar de cadastro
+Publicação simples no GitHub Pages</textarea>
+          </div>
+
+          <div class="field">
+            <label for="np-out">Fora do escopo na v0.1 (1 por linha)</label>
+            <textarea id="np-out" class="textarea-input">Login ou backend pago
+Sincronização em nuvem
+Painel administrativo complexo</textarea>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2>Arquivos prontos</h2>
+              <p>Copie ou baixe direto para o celular.</p>
+            </div>
+            <div class="controls-row">
+              <button type="button" class="btn btn-sm btn-primary" id="btn-copy-np">Copiar</button>
+              <button type="button" class="btn btn-sm" id="btn-dl-np">Baixar arquivo</button>
+            </div>
+          </div>
+
+          <div class="subtabs" role="group" aria-label="Arquivo gerado">
+            <button type="button" class="chip" data-np-out="readme" aria-pressed="true">README.md</button>
+            <button type="button" class="chip" data-np-out="briefing" aria-pressed="false">briefing.md</button>
+            <button type="button" class="chip" data-np-out="cli" aria-pressed="false">Criar no Termux</button>
+          </div>
+
+          <pre class="code-box" id="np-output"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: PERFIL README -->
+    <section class="panel" id="panel-perfil" role="tabpanel" aria-labelledby="tab-perfil">
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <h2>Novo README para <code>kasulajunio/kasulajunio</code></h2>
+            <p>Preserva seu banner animado <code>studio-dashboard.svg</code> e adiciona a vitrine com os projetos em destaque e links diretos.</p>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-sm btn-primary" id="btn-copy-profile">Copiar Markdown</button>
+            <a class="btn btn-sm" href="https://github.com/kasulajunio/kasulajunio/edit/main/README.md" target="_blank" rel="noopener noreferrer">
+              Abrir editor no GitHub ↗
+            </a>
+          </div>
+        </div>
+        <pre class="code-box" id="profile-output"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Kasula Hub · sem dependências externas · funciona offline</span>
+      <span>
+        <a href="https://github.com/kasulajunio" target="_blank" rel="noopener noreferrer">@kasulajunio</a> ·
+        <a href="https://github.com/kasulajunio/kasula-docs/pull/1" target="_blank" rel="noopener noreferrer">PR #1</a> ·
+        MIT
+      </span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="site/data.js"></script>
+  <script src="site/app.js"></script>
+</body>
+</html>

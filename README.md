@@ -22,6 +22,7 @@ Em dezembro de 2026 o repositório foi totalmente limpo — os antigos arquivos 
 | Documento | Para que serve |
 | --- | --- |
 | [Índice da documentação](docs/README.md) | Visão geral de tudo dentro de `docs/` |
+| [Kasula Hub (painel web)](index.html) | App interativo offline-first para filtrar os 35 repos, gerar comandos `gh` e criar novo projeto |
 | [Inventário do GitHub](docs/github-inventario.md) | Auditoria completa dos 35 repositórios de `@kasulajunio`, alertas e plano de limpeza |
 | [Novo README de perfil](docs/perfil-github-readme.md) | Modelo pronto para atualizar `kasulajunio/kasulajunio` |
 | [Briefing do novo projeto](docs/novo-projeto/briefing.md) | Ficha de 1 página para começar um projeto do zero |
@@ -39,8 +40,10 @@ Em dezembro de 2026 o repositório foi totalmente limpo — os antigos arquivos 
 kasula-docs/
 ├── .github/workflows/
 │   └── docs-check.yml                        # Valida links, nomes e sintaxe no CI
+├── .nojekyll                                 # Publicação direta no GitHub Pages
 ├── assets/
-│   └── banner.svg                            # Banner do repositório
+│   ├── banner.svg                            # Banner do repositório
+│   └── favicon.svg                           # Ícone do Kasula Hub
 ├── docs/
 │   ├── README.md                             # Índice da documentação
 │   ├── github-inventario.md                  # Auditoria dos 35 repos e plano de ação
@@ -54,10 +57,15 @@ kasula-docs/
 ├── scripts/
 │   ├── check_docs.py                         # Verificador automático de Markdown (stdlib)
 │   └── organizar-github.sh                   # Script seguro (dry-run) para organizar a conta via gh
+├── site/
+│   ├── app.js                                # Lógica do Kasula Hub (zero dependências)
+│   ├── data.js                               # Snapshot auditado dos 35 repositórios
+│   └── styles.css                            # Tema escuro/claro mobile-first
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE
-└── README.md
+├── README.md
+└── index.html                                # Painel interativo Kasula Hub
 ```
 
 ---
