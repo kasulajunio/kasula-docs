@@ -1,0 +1,44 @@
+{
+  "name": "@kasulajunio/aegis-core",
+  "version": "1.0.0",
+  "description": "Self-hosted enterprise control plane for DAG workflow orchestration, AES-256-GCM envelope secret management, RBAC, and tamper-evident SHA-256 audit logging.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Fabio7X (Fris Black Estúdio)",
+  "homepage": "https://github.com/kasulajunio/kasula-docs/tree/main/projetos/aegis-core",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "main": "./src/server.mjs",
+  "exports": {
+    ".": "./src/server.mjs",
+    "./sdk": {
+      "types": "./sdk/aegis-client.d.ts",
+      "import": "./sdk/aegis-client.mjs"
+    }
+  },
+  "bin": {
+    "aegis": "./bin/aegis.mjs"
+  },
+  "scripts": {
+    "start": "node --no-warnings ./src/index.mjs",
+    "dev": "AEGIS_DEMO_MODE=true node --no-warnings --watch ./src/index.mjs",
+    "test": "node --no-warnings --test ./tests/*.test.mjs",
+    "cli": "node --no-warnings ./bin/aegis.mjs",
+    "keygen": "node --no-warnings ./bin/aegis.mjs keygen"
+  },
+  "keywords": [
+    "workflow-engine",
+    "dag",
+    "orchestrator",
+    "secrets-manager",
+    "kms",
+    "audit-log",
+    "rbac",
+    "enterprise",
+    "observability",
+    "self-hosted",
+    "sqlite",
+    "zero-dependency"
+  ]
+}

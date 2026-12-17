@@ -4,6 +4,21 @@ Todas as mudanças relevantes deste repositório são registradas aqui.
 
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.3.0] - 2026-12-17
+
+### Adicionado
+- **AEGIS CORE** (`projetos/aegis-core/`): Control Plane enterprise *self-hosted* zero dependências em Node.js 22 + SQLite WAL, com:
+  - Motor de workflows DAG assíncrono (validação por algoritmo de Kahn, 8 tipos de nó: `transform`, `condition`, `http`, `crypto`, `delay`, `approval`, `kv`, `notify`, *fan-out* paralelo, ramificação condicional, versionamento imutável com rollback, retries com *backoff* exponencial, *Circuit Breakers*, aprovações humanas HITL, DLQ e *replay* seletivo).
+  - Cofre KMS com **Envelope Encryption AES-256-GCM** (KEK via `scrypt`, DEK único de 256 bits por versão, AAD multi-tenant, rotação, TTL, revelação auditada com justificativa e redação automática `[REDACTED:NOME]`).
+  - Segurança & IAM: multi-tenant, RBAC de 4 níveis (`owner`/`admin`/`operator`/`viewer`), `scrypt` + JWT `HS256`, API Keys com escopo e hash SHA-256, webhooks de entrada `HMAC-SHA256` com janela anti-replay, `Idempotency-Key`, proteção SSRF e rate limiter *token-bucket*.
+  - Trilha de auditoria imutável encadeada por **SHA-256** com verificador de integridade (`GET /api/v1/audit/verify`) e exportação NDJSON/CSV.
+  - Console Web responsivo de 9 módulos (grafo SVG interativo com drag/zoom, Gantt waterfall, SSE autenticado via `fetch` stream, API Explorer OpenAPI 3.1, `Ctrl+K`, tema escuro/claro, zero `innerHTML`).
+  - CLI (`bin/aegis.mjs`), SDK JS/TS (`sdk/aegis-client.mjs` + `.d.ts`), `Dockerfile` (non-root), `docker-compose.yml`, `SECURITY.md`, `docs/ARCHITECTURE.md` e suíte de testes (`tests/*.test.mjs`).
+- Workflow CI `.github/workflows/aegis-core-ci.yml` (sintaxe, testes Node 22 e verificação de sinks inseguros).
+
+### Alterado
+- `README.md` e `index.html` (Kasula Hub) atualizados para destacar o **Aegis Core** como projeto principal.
+
 ## [0.2.0] - 2026-12-17
 
 ### Adicionado

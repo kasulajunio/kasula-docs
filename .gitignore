@@ -23,9 +23,18 @@ build/
 # Segredos e variáveis locais
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 
 # Logs e temporários
 *.log
 tmp/
+
+# Bancos SQLite e dados locais de execução
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+projetos/aegis-core/data/

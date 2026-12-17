@@ -23,6 +23,7 @@ Em dezembro de 2026 o repositório foi totalmente limpo — os antigos arquivos 
 | --- | --- |
 | [Índice da documentação](docs/README.md) | Visão geral de tudo dentro de `docs/` |
 | [Kasula Hub (painel web)](index.html) | App interativo offline-first para filtrar os 35 repos, gerar comandos `gh` e criar novo projeto |
+| [AEGIS CORE (software enterprise)](projetos/aegis-core/README.md) | Control Plane self-hosted: orquestrador DAG, cofre KMS AES-256-GCM, RBAC, auditoria SHA-256, SSE, OpenAPI 3.1, CLI e SDK |
 | [ECLIPSE ZERO (jogo original)](projetos/eclipse-zero/README.md) | Arcade orbital 1-toque em Canvas + Web Audio API, desafio diário, ghost replay e card PNG |
 | [Inventário do GitHub](docs/github-inventario.md) | Auditoria completa dos 35 repositórios de `@kasulajunio`, alertas e plano de limpeza |
 | [Novo README de perfil](docs/perfil-github-readme.md) | Modelo pronto para atualizar `kasulajunio/kasulajunio` |
@@ -40,6 +41,7 @@ Em dezembro de 2026 o repositório foi totalmente limpo — os antigos arquivos 
 ```text
 kasula-docs/
 ├── .github/workflows/
+│   ├── aegis-core-ci.yml                     # Testa o Aegis Core no Node.js 22
 │   └── docs-check.yml                        # Valida links, nomes e sintaxe no CI
 ├── .nojekyll                                 # Publicação direta no GitHub Pages
 ├── assets/
@@ -56,6 +58,7 @@ kasula-docs/
 │       ├── arquitetura.md
 │       └── roadmap.md
 ├── projetos/
+│   ├── aegis-core/                           # Control Plane enterprise (DAG, KMS AES-256-GCM, RBAC, Audit SHA-256)
 │   └── eclipse-zero/                         # Arcade orbital 1-toque (pasta autossuficiente)
 ├── scripts/
 │   ├── check_docs.py                         # Verificador automático de Markdown (stdlib)
