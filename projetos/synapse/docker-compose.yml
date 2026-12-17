@@ -1,0 +1,26 @@
+services:
+  synapse:
+    build: .
+    container_name: synapse-runtime
+    restart: unless-stopped
+    ports:
+      - "${SYNAPSE_PORT:-8090}:8090"
+    environment:
+      SYNAPSE_HOST: "0.0.0.0"
+      SYNAPSE_PORT: "8090"
+      SYNAPSE_LOCAL_MODE: "${SYNAPSE_LOCAL_MODE:-false}"
+      SYNAPSE_API_KEY: "${SYNAPSE_API_KEY:?Set SYNAPSE_API_KEY for production}"
+      SYNAPSE_MASTER_KEY: "${SYNAPSE_MASTER_KEY:?Set SYNAPSE_MASTER_KEY}"
+      SYNAPSE_ALLOW_LOCAL_LLM: "${SYNAPSE_ALLOW_LOCAL_LLM:-false}"
+    volumes:
+      - synapse_data:/var/lib/synapse
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=32m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  synapse_data:

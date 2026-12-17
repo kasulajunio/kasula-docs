@@ -1,0 +1,9 @@
+{
+  "name": "Synapse Agent Runtime (Node.js 22)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [8090],
+  "portsAttributes": {
+    "8090": { "label": "Synapse Console", "onAutoForward": "openPreview" }
+  },
+  "postAttachCommand": "echo 'Run: SYNAPSE_LOCAL_MODE=true npm start'"
+}

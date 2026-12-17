@@ -1,0 +1,46 @@
+{
+  "name": "@kasulajunio/synapse",
+  "version": "1.0.0",
+  "description": "Zero-dependency local-first AI Agent Runtime: multi-agent ReAct kernel, hybrid BM25 + vector RRF memory, knowledge graph, prompt-injection firewall, and MCP JSON-RPC 2.0 server.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Fabio7X (Fris Black Estúdio)",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "main": "./src/server.mjs",
+  "exports": {
+    ".": "./src/server.mjs",
+    "./sdk": {
+      "types": "./sdk/synapse-client.d.ts",
+      "import": "./sdk/synapse-client.mjs"
+    }
+  },
+  "bin": {
+    "synapse": "./bin/synapse.mjs",
+    "synapse-mcp": "./bin/synapse-mcp.mjs"
+  },
+  "scripts": {
+    "start": "node --no-warnings ./src/index.mjs",
+    "dev": "SYNAPSE_LOCAL_MODE=true node --no-warnings --watch ./src/index.mjs",
+    "mcp": "node --no-warnings ./bin/synapse-mcp.mjs",
+    "test": "node --no-warnings --test ./tests/*.test.mjs",
+    "bench": "node --no-warnings ./scripts/bench.mjs"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-runtime",
+    "mcp",
+    "model-context-protocol",
+    "rag",
+    "bm25",
+    "vector-search",
+    "knowledge-graph",
+    "guardrails",
+    "prompt-injection",
+    "sqlite",
+    "nodejs",
+    "zero-dependencies",
+    "self-hosted"
+  ]
+}
