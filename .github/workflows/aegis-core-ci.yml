@@ -1,0 +1,40 @@
+name: Aegis Core CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "projetos/aegis-core/**"
+      - ".github/workflows/aegis-core-ci.yml"
+  pull_request:
+    paths:
+      - "projetos/aegis-core/**"
+      - ".github/workflows/aegis-core-ci.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projetos/aegis-core
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verificar sintaxe JS/MJS
+        run: |
+          for f in $(find src public/js sdk bin tests -type f \( -name '*.js' -o -name '*.mjs' \)); do
+            node --check "$f"
+          done
+
+      - name: Executar suíte de testes
+        run: npm test
+
+      - name: Verificar ausência de sinks inseguros no console web
+        run: |
+          ! grep -rnE '\b(innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval|Function)\b' public/js/
